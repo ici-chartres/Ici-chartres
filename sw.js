@@ -4,7 +4,7 @@
 //  les utilisateurs, le message « ICI CHARTRES évolue ! » (une seule
 //  fois par version). C'est le seul endroit à modifier.
 // ================================================================
-const APP_VERSION = '12.3';
+const APP_VERSION = '12.4';
 
 const CACHE_NAME = 'ici-chartres-shell-v' + APP_VERSION;
 const APP_SHELL = [
@@ -12,6 +12,8 @@ const APP_SHELL = [
   './index.html',
   './app.html',
   './manifest.webmanifest',
+  './politique-confidentialite.html',
+  './mentions-legales.html',
   './icons/icon-192.png?v=2',
   './icons/icon-512.png?v=2',
   './icons/icon-maskable-512.png?v=2',

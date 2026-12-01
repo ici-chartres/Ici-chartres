@@ -243,24 +243,38 @@
       .hero{min-height:0;padding:42px 0 48px}.hero::before{background:linear-gradient(180deg,rgba(255,253,249,.91) 0%,rgba(255,253,249,.72) 48%,rgba(255,253,249,.28) 100%)}.hero-photo{object-position:center}.hero-inner{width:min(100% - 32px,560px);grid-template-columns:1fr;gap:20px;min-height:0}.hero-copy{text-align:center}.lead{font-size:16px;margin:auto}.actions{justify-content:center}.local-note{justify-content:center}.visual{min-height:460px}.phone{margin-left:0;transform:rotate(3deg) scale(.9)}.float-tag.one{right:2%}.float-tag.two{left:1%}
       .section{padding:52px 0}.features{grid-template-columns:1fr}.feature{padding:21px}.install{padding:28px 23px;display:block;text-align:center}.install .btn{margin-top:20px}.foot-inner{align-items:flex-start;flex-direction:column}
     }
-    /* ---- Captures réelles de l'application dans des cadres de smartphone ---- */
-    .visual{min-height:0;padding:50px 0}
-    .shots{position:relative;z-index:1;display:flex;align-items:center;justify-content:center}
-    .shot{margin:0;flex:none}
-    .shot-frame{background:#1e2924;padding:8px;border-radius:38px;box-shadow:0 25px 65px #263d3430,inset 0 0 0 1px #3a4a43}
-    .shot-frame picture{display:block}
-    .shot-frame img{display:block;width:100%;height:auto;aspect-ratio:1170/2532;border-radius:30px;background:var(--cream)}
-    .shot-main{position:relative;z-index:2;width:clamp(150px,44vw,236px);transform:rotate(4deg)}
-    .shot-second{position:relative;z-index:1;width:clamp(136px,40vw,212px);margin-right:-30px;margin-top:64px;transform:rotate(-5deg)}
-    .visual .float-tag.one{top:0;right:0}
-    .visual .float-tag.two{bottom:0;left:0}
-    @media(max-width:760px){
-      .visual{padding:46px 0 52px}
-      .shot-frame{padding:6px;border-radius:30px}.shot-frame img{border-radius:24px}
-      .shot-second{margin-right:-22px;margin-top:44px}
-      .visual .float-tag{font-size:11px;padding:10px 12px}
-    }
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+
+    /* V12.4 — Fenêtre d'aide à l'installation sur iPhone / iPad */
+    .ios-modal{position:fixed;inset:0;z-index:1000;display:none;align-items:flex-end;justify-content:center}
+    .ios-modal.open{display:flex}
+    .ios-backdrop{position:absolute;inset:0;background:rgba(15,28,24,.55);animation:iosFade .2s ease-out}
+    .ios-sheet{position:relative;width:min(480px,100%);max-height:94vh;max-height:94dvh;display:flex;flex-direction:column;overflow:hidden;background:var(--cream);border-radius:26px 26px 0 0;box-shadow:0 -12px 50px #0b1f1a40;animation:iosUp .28s cubic-bezier(.2,.8,.2,1)}
+    .ios-x{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:none;background:var(--mint);color:var(--green);font-size:24px;line-height:1;cursor:pointer;display:grid;place-items:center}
+    .ios-body{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:24px 20px 4px}
+    .ios-foot{padding:10px 20px calc(16px + env(safe-area-inset-bottom));background:var(--cream)}
+    .ios-sheet h2{font-family:Georgia,serif;color:var(--green);font-size:25px;line-height:1.15;margin:0 46px 6px 0;letter-spacing:-.02em}
+    .ios-sub{margin:0 0 18px;color:var(--muted);font-size:14px;line-height:1.5}
+    .ios-steps{list-style:none;margin:0;padding:6px 0 0 6px;display:grid;gap:10px}
+    .ios-steps li{display:flex;align-items:center;gap:13px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:10px 12px 10px 10px}
+    .ios-ill{flex:none;width:96px;height:62px;border-radius:13px;background:var(--mint);display:grid;place-items:center;position:relative}
+    .ios-ill svg{width:42px;height:42px}
+    .ios-num{position:absolute;top:-7px;left:-7px;width:24px;height:24px;border-radius:50%;background:var(--orange);color:#fff;font-size:13px;font-weight:850;display:grid;place-items:center;box-shadow:0 3px 8px #e8552e50}
+    .ios-txt b{display:block;font-size:15px;line-height:1.3;color:var(--ink)}
+    .ios-txt span{display:block;font-size:12.5px;line-height:1.45;color:var(--muted);margin-top:3px}
+    .ios-mock{background:#fff;border-radius:9px;box-shadow:0 2px 8px #1f2a2422;font-size:9.5px;font-weight:700;color:var(--ink);padding:7px 8px;display:flex;align-items:center;justify-content:space-between;gap:6px;width:80px;line-height:1.15}
+    .ios-mock.hl{outline:2.5px solid var(--orange);outline-offset:2px}
+    .ios-mock svg{width:15px;height:15px;flex:none}
+    .ios-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;width:84px;font-size:9.5px;font-weight:700;color:#7d8680}
+    .ios-bar .add{background:var(--green);color:#fff;border-radius:999px;padding:5px 9px;outline:2.5px solid var(--orange);outline-offset:2px}
+    .ios-social{margin:14px 0 6px;padding:12px 14px;border-radius:14px;background:#fff7e9;color:#574a35;font-size:13px;line-height:1.55}
+    .ios-social.strong{border:1.5px solid var(--gold);font-weight:700}
+    .ios-ok{width:100%;padding:15px 20px;font-size:16px}
+    .ios-lock{overflow:hidden}
+    @keyframes iosUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+    @keyframes iosFade{from{opacity:0}to{opacity:1}}
+    @media(min-width:700px){.ios-modal{align-items:center}.ios-sheet{border-radius:26px}}
+    @media(prefers-reduced-motion:reduce){.ios-sheet,.ios-backdrop{animation:none!important}}
   </style>
 </head>
 <body>
@@ -297,23 +311,19 @@
       </div>
       <div class="visual" aria-label="Aperçu de l’application ICI CHARTRES">
         <div class="blob"></div>
-        <div class="shots">
-          <figure class="shot shot-second">
-            <div class="shot-frame">
-              <picture>
-                <source srcset="images/capture-contenu-app.webp" type="image/webp">
-                <img src="images/capture-contenu-app.png" width="1170" height="2532" loading="lazy" decoding="async" alt="Capture d’écran de l’application ICI CHARTRES : sections « En ce moment » et « Les Sélections ICI »">
-              </picture>
-            </div>
-          </figure>
-          <figure class="shot shot-main">
-            <div class="shot-frame">
-              <picture>
-                <source srcset="images/capture-accueil-app.webp" type="image/webp">
-                <img src="images/capture-accueil-app.png" width="1170" height="2532" decoding="async" alt="Capture d’écran de l’application ICI CHARTRES : page d’accueil « Qu’est-ce qu’on fait aujourd’hui à Chartres ? » avec les catégories Manger, Sortir, Culture et Activités">
-              </picture>
-            </div>
-          </figure>
+        <div class="phone">
+          <div class="phone-top"><div class="notch"></div></div>
+          <div class="phone-screen">
+            <div class="mini-brand">ICI CHARTRES</div><div class="mini-sub">TOUT CE QUI SE PASSE ICI</div>
+            <div class="mini-greeting">Bonjour,<br><span>Chartres !</span></div>
+            <div class="mini-search">⌕ &nbsp; Un lieu, une sortie, une envie…</div>
+            <div class="mini-pills"><span>À découvrir</span><span>Sortir</span><span>Autour de moi</span></div>
+            <div class="mini-section">À découvrir près de vous</div>
+            <div class="mini-card"><div class="mini-thumb"></div><div><b>Les bonnes adresses</b><small>Des lieux à explorer</small></div></div>
+            <div class="mini-card"><div class="mini-thumb two"></div><div><b>Les idées de sortie</b><small>Les rendez-vous du coin</small></div></div>
+            <div class="mini-section">Cette semaine</div>
+            <div class="mini-card"><div class="mini-thumb two"></div><div><b>Les événements</b><small>À ne pas manquer</small></div></div>
+          </div>
         </div>
         <div class="float-tag one">📍 Près de chez vous</div>
         <div class="float-tag two">♥ Vos favoris, toujours à portée</div>
@@ -346,9 +356,49 @@
   <footer class="wrap">
     <div class="foot-inner">
       <div>© <span id="year"></span> ICI CHARTRES · Tout ce qui se passe ici</div>
-      <div class="foot-links"><a href="app.html">L’application</a><a class="foot-fb" href="https://www.facebook.com/profile.php?id=61597055272639" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>Facebook</a><a href="https://www.ici-chartres.fr/politique-confidentialite.html">Confidentialité</a></div>
+      <div class="foot-links"><a href="app.html">L’application</a><a class="foot-fb" href="https://www.facebook.com/profile.php?id=61597055272639" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>Facebook</a><a href="politique-confidentialite.html">Confidentialité</a><a href="mentions-legales.html">Mentions légales</a></div>
     </div>
   </footer>
+
+  <!-- V12.4 — Aide à l'installation sur iPhone / iPad -->
+  <div class="ios-modal" id="iosModal" role="dialog" aria-modal="true" aria-labelledby="iosTitle" aria-describedby="iosSub">
+    <div class="ios-backdrop" data-ios-close></div>
+    <div class="ios-sheet" id="iosSheet">
+      <button class="ios-x" type="button" id="iosClose" aria-label="Fermer cette fenêtre">&times;</button>
+      <div class="ios-body" id="iosBody">
+      <h2 id="iosTitle">Installer ICI CHARTRES sur votre iPhone</h2>
+      <p class="ios-sub" id="iosSub">Suivez ces 4 étapes. Ça prend quelques secondes.</p>
+      <ol class="ios-steps">
+        <li>
+          <div class="ios-ill" aria-hidden="true"><span class="ios-num">1</span>
+            <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="17" stroke="#0E5F55" stroke-width="3"/><path d="M31.5 16.5 27 27l-10.5 4.5L21 21z" fill="#E8552E"/><circle cx="24" cy="24" r="2" fill="#fff"/></svg>
+          </div>
+          <div class="ios-txt"><b>Ouvrir ICI CHARTRES dans Safari</b><span>Le navigateur à l’icône de boussole bleue.</span></div>
+        </li>
+        <li>
+          <div class="ios-ill" aria-hidden="true"><span class="ios-num">2</span>
+            <svg viewBox="0 0 48 48" fill="none" stroke="#0E5F55" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="25" r="21" stroke="#E8552E" stroke-width="2.5" stroke-dasharray="3 5"/><path d="M24 29V11M17 17l7-7 7 7"/><path d="M18 23h-3a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h18a3 3 0 0 0 3-3V26a3 3 0 0 0-3-3h-3"/></svg>
+          </div>
+          <div class="ios-txt"><b>Appuyer sur le bouton Partager</b><span>Le carré avec une flèche qui monte.</span></div>
+        </li>
+        <li>
+          <div class="ios-ill" aria-hidden="true"><span class="ios-num">3</span>
+            <div class="ios-mock hl"><span>Sur l’écran d’accueil</span><svg viewBox="0 0 24 24" fill="none" stroke="#1F2A24" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M12 8v8M8 12h8"/></svg></div>
+          </div>
+          <div class="ios-txt"><b>Choisir « Sur l’écran d’accueil »</b><span>Faites défiler le menu vers le bas si besoin.</span></div>
+        </li>
+        <li>
+          <div class="ios-ill" aria-hidden="true"><span class="ios-num">4</span>
+            <div class="ios-bar"><span>Annuler</span><span class="add">Ajouter</span></div>
+          </div>
+          <div class="ios-txt"><b>Appuyer sur « Ajouter »</b><span>ICI CHARTRES rejoint alors vos applications.</span></div>
+        </li>
+      </ol>
+      <p class="ios-social" id="iosSocial">Si vous êtes sur Facebook ou Instagram, ouvrez d’abord cette page dans Safari pour pouvoir installer ICI CHARTRES.</p>
+      </div>
+      <div class="ios-foot"><button class="btn btn-primary ios-ok" type="button" id="iosOk">J’ai compris</button></div>
+    </div>
+  </div>
 
   <script>
     let installPrompt = null;
@@ -368,11 +418,46 @@
         installPrompt = null;
         return;
       }
-      const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+      // iPhone / iPad (y compris iPadOS qui se présente comme un Mac) : fenêtre explicative illustrée.
+      const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      if (isIOS) { openIosHelp(); return; }
+      // Android et autres appareils : fonctionnement inchangé.
       installHelp.classList.add('show');
-      installHelp.textContent = isIOS
-        ? 'Sur iPhone ou iPad : ouvrez cette page dans Safari, touchez le bouton Partager, puis « Sur l’écran d’accueil ».'
-        : 'Si l’installation n’est pas proposée automatiquement, ouvrez le menu de votre navigateur puis choisissez « Installer l’application » ou « Ajouter à l’écran d’accueil ».';
+      installHelp.textContent = 'Si l’installation n’est pas proposée automatiquement, ouvrez le menu de votre navigateur puis choisissez « Installer l’application » ou « Ajouter à l’écran d’accueil ».';
+    });
+
+    /* V12.4 — Fenêtre d'aide iPhone / iPad */
+    const iosModal = document.getElementById('iosModal');
+    const iosOk = document.getElementById('iosOk');
+    const iosClose = document.getElementById('iosClose');
+    const iosSocial = document.getElementById('iosSocial');
+    let iosLastFocus = null;
+    function openIosHelp() {
+      // Navigateur intégré à Facebook / Instagram : on met l'indication en évidence.
+      if (/FBAN|FBAV|FB_IAB|Instagram/i.test(navigator.userAgent)) iosSocial.classList.add('strong');
+      iosLastFocus = document.activeElement;
+      iosModal.classList.add('open');
+      document.documentElement.classList.add('ios-lock');
+      iosOk.focus({ preventScroll: true });
+      document.getElementById('iosBody').scrollTop = 0;
+    }
+    function closeIosHelp() {
+      iosModal.classList.remove('open');
+      document.documentElement.classList.remove('ios-lock');
+      if (iosLastFocus && iosLastFocus.focus) iosLastFocus.focus();
+    }
+    iosOk.addEventListener('click', closeIosHelp);
+    iosClose.addEventListener('click', closeIosHelp);
+    iosModal.querySelector('[data-ios-close]').addEventListener('click', closeIosHelp);
+    document.addEventListener('keydown', (e) => {
+      if (!iosModal.classList.contains('open')) return;
+      if (e.key === 'Escape') { closeIosHelp(); return; }
+      if (e.key === 'Tab') { // garde le focus dans la fenêtre
+        const f = [iosClose, iosOk];
+        const i = f.indexOf(document.activeElement);
+        e.preventDefault();
+        f[(i + (e.shiftKey ? f.length - 1 : 1)) % f.length].focus();
+      }
     });
 
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
