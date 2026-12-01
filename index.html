@@ -199,23 +199,6 @@
     .visual{position:relative;min-height:560px;display:grid;place-items:center;isolation:isolate}
     .visual::before{content:none}
     .blob{display:none}
-    .phone{position:relative;z-index:1;margin-left:-78px;width:252px;height:450px;background:#fff;border:8px solid #1e2924;border-radius:36px;box-shadow:0 25px 65px #263d3430;overflow:hidden;transform:rotate(5deg)}
-    .phone-top{height:25px;background:#fff;display:flex;justify-content:center;align-items:center}
-    .notch{width:72px;height:13px;border-radius:0 0 10px 10px;background:#1e2924}
-    .phone-screen{padding:15px 13px;background:#fffdf9;height:calc(100% - 25px)}
-    .mini-brand{font-family:Georgia,serif;color:var(--green);font-size:18px;font-weight:bold}
-    .mini-sub{font-size:8px;color:#81796d;margin-top:2px}
-    .mini-greeting{font-family:Georgia,serif;font-size:21px;line-height:1.1;margin:22px 0 12px}
-    .mini-greeting span{color:var(--orange)}
-    .mini-search{height:31px;border-radius:10px;background:#f1eee7;color:#948d82;font-size:9px;padding:10px;margin-bottom:15px}
-    .mini-pills{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:16px}
-    .mini-pills span{font-size:8px;padding:6px 8px;background:#e7f1ed;color:var(--green);border-radius:20px;font-weight:bold}
-    .mini-section{font-size:11px;font-weight:850;margin:14px 0 8px}
-    .mini-card{display:flex;gap:9px;padding:8px;border:1px solid #eee8dd;border-radius:12px;margin-bottom:8px}
-    .mini-thumb{width:54px;height:48px;border-radius:8px;background:linear-gradient(135deg,#d9b58c,#8ba58c);flex:none}
-    .mini-thumb.two{background:linear-gradient(135deg,#f1c58b,#c56c4f)}
-    .mini-card b{font-size:9px;display:block;margin:3px 0}
-    .mini-card small{font-size:7px;color:#82796d}
     .float-tag{position:absolute;z-index:2;background:#fff;padding:12px 15px;border-radius:15px;box-shadow:0 10px 30px #263d3420;font-size:12px;font-weight:800;color:var(--green)}
     .float-tag.one{top:74px;right:0;transform:rotate(4deg)}
     .float-tag.two{bottom:62px;left:0;transform:rotate(-5deg);color:var(--orange)}
@@ -240,10 +223,27 @@
     .install-help.show{display:block}
     @media(max-width:760px){
       .wrap{width:min(100% - 32px,560px)}header{height:70px}.nav{gap:12px}.nav .nav-about{display:none}.nav .btn{padding:11px 14px;font-size:12px}
-      .hero{min-height:0;padding:42px 0 48px}.hero::before{background:linear-gradient(180deg,rgba(255,253,249,.91) 0%,rgba(255,253,249,.72) 48%,rgba(255,253,249,.28) 100%)}.hero-photo{object-position:center}.hero-inner{width:min(100% - 32px,560px);grid-template-columns:1fr;gap:20px;min-height:0}.hero-copy{text-align:center}.lead{font-size:16px;margin:auto}.actions{justify-content:center}.local-note{justify-content:center}.visual{min-height:460px}.phone{margin-left:0;transform:rotate(3deg) scale(.9)}.float-tag.one{right:2%}.float-tag.two{left:1%}
+      .hero{min-height:0;padding:42px 0 48px}.hero::before{background:linear-gradient(180deg,rgba(255,253,249,.91) 0%,rgba(255,253,249,.72) 48%,rgba(255,253,249,.28) 100%)}.hero-photo{object-position:center}.hero-inner{width:min(100% - 32px,560px);grid-template-columns:1fr;gap:20px;min-height:0}.hero-copy{text-align:center}.lead{font-size:16px;margin:auto}.actions{justify-content:center}.local-note{justify-content:center}.visual{min-height:460px}.float-tag.one{right:2%}.float-tag.two{left:1%}
       .section{padding:52px 0}.features{grid-template-columns:1fr}.feature{padding:21px}.install{padding:28px 23px;display:block;text-align:center}.install .btn{margin-top:20px}.foot-inner{align-items:flex-start;flex-direction:column}
     }
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+
+    /* ---- Captures réelles de l'application dans des cadres de smartphone ---- */
+    .visual{min-height:0;padding:50px 0}
+    .shots{position:relative;z-index:1;display:flex;align-items:center;justify-content:center}
+    .shot{margin:0;flex:none}
+    .shot-frame{background:#1e2924;padding:8px;border-radius:38px;box-shadow:0 25px 65px #263d3430,inset 0 0 0 1px #3a4a43}
+    .shot-frame img{display:block;width:100%;height:auto;aspect-ratio:1170/2532;border-radius:30px;background:var(--cream)}
+    .shot-main{position:relative;z-index:2;width:clamp(150px,44vw,236px);transform:rotate(4deg)}
+    .shot-second{position:relative;z-index:1;width:clamp(136px,40vw,212px);margin-right:-30px;margin-top:64px;transform:rotate(-5deg)}
+    .visual .float-tag.one{top:0;right:0}
+    .visual .float-tag.two{bottom:0;left:0}
+    @media(max-width:760px){
+      .visual{padding:46px 0 52px}
+      .shot-frame{padding:6px;border-radius:30px}.shot-frame img{border-radius:24px}
+      .shot-second{margin-right:-22px;margin-top:44px}
+      .visual .float-tag{font-size:11px;padding:10px 12px}
+    }
 
     /* V12.4 — Fenêtre d'aide à l'installation sur iPhone / iPad */
     .ios-modal{position:fixed;inset:0;z-index:1000;display:none;align-items:flex-end;justify-content:center}
@@ -311,19 +311,17 @@
       </div>
       <div class="visual" aria-label="Aperçu de l’application ICI CHARTRES">
         <div class="blob"></div>
-        <div class="phone">
-          <div class="phone-top"><div class="notch"></div></div>
-          <div class="phone-screen">
-            <div class="mini-brand">ICI CHARTRES</div><div class="mini-sub">TOUT CE QUI SE PASSE ICI</div>
-            <div class="mini-greeting">Bonjour,<br><span>Chartres !</span></div>
-            <div class="mini-search">⌕ &nbsp; Un lieu, une sortie, une envie…</div>
-            <div class="mini-pills"><span>À découvrir</span><span>Sortir</span><span>Autour de moi</span></div>
-            <div class="mini-section">À découvrir près de vous</div>
-            <div class="mini-card"><div class="mini-thumb"></div><div><b>Les bonnes adresses</b><small>Des lieux à explorer</small></div></div>
-            <div class="mini-card"><div class="mini-thumb two"></div><div><b>Les idées de sortie</b><small>Les rendez-vous du coin</small></div></div>
-            <div class="mini-section">Cette semaine</div>
-            <div class="mini-card"><div class="mini-thumb two"></div><div><b>Les événements</b><small>À ne pas manquer</small></div></div>
-          </div>
+        <div class="shots">
+          <figure class="shot shot-second">
+            <div class="shot-frame">
+              <img src="images/capture-contenu-app.webp" width="1170" height="2532" loading="lazy" decoding="async" alt="Capture d’écran de l’application ICI CHARTRES : sections « En ce moment » et « Les Sélections ICI »">
+            </div>
+          </figure>
+          <figure class="shot shot-main">
+            <div class="shot-frame">
+              <img src="images/capture-accueil-app.webp" width="1170" height="2532" decoding="async" alt="Capture d’écran de l’application ICI CHARTRES : page d’accueil « Qu’est-ce qu’on fait aujourd’hui à Chartres ? » avec les catégories Manger, Sortir, Culture et Activités">
+            </div>
+          </figure>
         </div>
         <div class="float-tag one">📍 Près de chez vous</div>
         <div class="float-tag two">♥ Vos favoris, toujours à portée</div>
