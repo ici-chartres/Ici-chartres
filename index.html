@@ -160,6 +160,14 @@
   ]
 }
   </script>
+  <script>
+    /* Thème de Noël automatique : actif du 1er décembre au 2 janvier inclus, sans intervention. */
+    (function(){try{
+      var d=new Date(),m=d.getMonth()+1,j=d.getDate(),q=location.search,on=(m===12)||(m===1&&j<=2);
+      if(/[?&]noel=1(&|$)/.test(q))on=true;else if(/[?&]noel=0(&|$)/.test(q))on=false; /* aperçu : ?noel=1 ou ?noel=0 */
+      if(on)document.documentElement.classList.add('noel');
+    }catch(e){}})();
+  </script>
   <style>
     :root{--green:#0E5F55;--green-dark:#0A4A42;--mint:#E3F0EC;--orange:#E8552E;--cream:#FFFDF9;--ink:#1F2A24;--muted:#6B6459;--line:#EAE4D8;--gold:#F2A93B}
     *{box-sizing:border-box}
@@ -275,6 +283,29 @@
     @keyframes iosFade{from{opacity:0}to{opacity:1}}
     @media(min-width:700px){.ios-modal{align-items:center}.ios-sheet{border-radius:26px}}
     @media(prefers-reduced-motion:reduce){.ios-sheet,.ios-backdrop{animation:none!important}}
+
+    /* ---- Thème de Noël temporaire (actif du 1er décembre au 2 janvier, via la classe html.noel) ---- */
+    .noel-banner,.noel-fx{display:none}
+    html.noel{--sapin:#1F5D46;--nuit:#14213D;--or:#D9A93E;--or-clair:#F6E3A8;--rouge:#B3363B}
+    html.noel .noel-fx{display:block;position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+    html.noel .noel-fx::before,html.noel .noel-fx::after{content:"";position:absolute;left:0;right:0;top:-320px;bottom:0;background-repeat:repeat;will-change:transform}
+    html.noel .noel-fx::before{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22300%22 viewBox=%220 0 300 300%22%3E%3Ccircle cx=%2224%22 cy=%2230%22 r=%223.4000000000000004%22 fill=%22%238FA9C4%22 fill-opacity=%22.38%22/%3E%3Ccircle cx=%2224%22 cy=%2230%22 r=%222.2%22 fill=%22%23fff%22/%3E%3Ccircle cx=%2288%22 cy=%22120%22 r=%223.0%22 fill=%22%238FA9C4%22 fill-opacity=%22.38%22/%3E%3Ccircle cx=%2288%22 cy=%22120%22 r=%221.8%22 fill=%22%23fff%22/%3E%3Ccircle cx=%22150%22 cy=%2258%22 r=%223.8%22 fill=%22%238FA9C4%22 fill-opacity=%22.38%22/%3E%3Ccircle cx=%22150%22 cy=%2258%22 r=%222.6%22 fill=%22%23fff%22/%3E%3Ccircle cx=%22212%22 cy=%22170%22 r=%223.2%22 fill=%22%238FA9C4%22 fill-opacity=%22.38%22/%3E%3Ccircle cx=%22212%22 cy=%22170%22 r=%222%22 fill=%22%23fff%22/%3E%3Ccircle cx=%22262%22 cy=%2292%22 r=%222.8%22 fill=%22%238FA9C4%22 fill-opacity=%22.38%22/%3E%3Ccircle cx=%22262%22 cy=%2292%22 r=%221.6%22 fill=%22%23fff%22/%3E%3Ccircle cx=%2240%22 cy=%22210%22 r=%223.5999999999999996%22 fill=%22%238FA9C4%22 fill-opacity=%22.38%22/%3E%3Ccircle cx=%2240%22 cy=%22210%22 r=%222.4%22 fill=%22%23fff%22/%3E%3Ccircle cx=%22120%22 cy=%22250%22 r=%223.0999999999999996%22 fill=%22%238FA9C4%22 fill-opacity=%22.38%22/%3E%3Ccircle cx=%22120%22 cy=%22250%22 r=%221.9%22 fill=%22%23fff%22/%3E%3Ccircle cx=%22232%22 cy=%22262%22 r=%223.4000000000000004%22 fill=%22%238FA9C4%22 fill-opacity=%22.38%22/%3E%3Ccircle cx=%22232%22 cy=%22262%22 r=%222.2%22 fill=%22%23fff%22/%3E%3Ccircle cx=%22186%22 cy=%2212%22 r=%222.7%22 fill=%22%238FA9C4%22 fill-opacity=%22.38%22/%3E%3Ccircle cx=%22186%22 cy=%2212%22 r=%221.5%22 fill=%22%23fff%22/%3E%3Cpath d=%22M70 64L71.68 68.32L76 70L71.68 71.68L70 76L68.32 71.68L64 70L68.32 68.32Z%22 fill=%22%23D9A93E%22/%3E%3Cpath d=%22M250 195L251.4 198.6L255 200L251.4 201.4L250 205L248.6 201.4L245 200L248.6 198.6Z%22 fill=%22%23D9A93E%22/%3E%3C/svg%3E");background-size:300px 300px;opacity:.85;animation:noelFall1 46s linear infinite}
+    html.noel .noel-fx::after{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22320%22 height=%22320%22 viewBox=%220 0 320 320%22%3E%3Ccircle cx=%2260%22 cy=%2250%22 r=%224.6%22 fill=%22%238FA9C4%22 fill-opacity=%22.38%22/%3E%3Ccircle cx=%2260%22 cy=%2250%22 r=%223.4%22 fill=%22%23fff%22/%3E%3Ccircle cx=%22190%22 cy=%22140%22 r=%224.2%22 fill=%22%238FA9C4%22 fill-opacity=%22.38%22/%3E%3Ccircle cx=%22190%22 cy=%22140%22 r=%223%22 fill=%22%23fff%22/%3E%3Ccircle cx=%22120%22 cy=%22230%22 r=%224.8%22 fill=%22%238FA9C4%22 fill-opacity=%22.38%22/%3E%3Ccircle cx=%22120%22 cy=%22230%22 r=%223.6%22 fill=%22%23fff%22/%3E%3Ccircle cx=%22250%22 cy=%2240%22 r=%224.0%22 fill=%22%238FA9C4%22 fill-opacity=%22.38%22/%3E%3Ccircle cx=%22250%22 cy=%2240%22 r=%222.8%22 fill=%22%23fff%22/%3E%3Cpath d=%22M30 143L31.96 148.04L37 150L31.96 151.96L30 157L28.04 151.96L23 150L28.04 148.04Z%22 fill=%22%23D9A93E%22/%3E%3Cpath d=%22M215 229L216.68 233.32L221 235L216.68 236.68L215 241L213.32 236.68L209 235L213.32 233.32Z%22 fill=%22%23D9A93E%22/%3E%3Cpath d=%22M150 105.5L151.26 108.74L154.5 110L151.26 111.26L150 114.5L148.74 111.26L145.5 110L148.74 108.74Z%22 fill=%22%23D9A93E%22/%3E%3C/svg%3E");background-size:320px 320px;opacity:.7;animation:noelFall2 72s linear infinite}
+    @keyframes noelFall1{from{transform:translate3d(0,0,0)}to{transform:translate3d(-40px,300px,0)}}
+    @keyframes noelFall2{from{transform:translate3d(0,0,0)}to{transform:translate3d(30px,320px,0)}}
+    html.noel .noel-banner{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:10px;width:fit-content;max-width:calc(100% - 32px);margin:0 auto 26px;padding:10px 20px;border-radius:999px;background:linear-gradient(115deg,var(--nuit) 0%,#1A3550 52%,var(--sapin) 100%);border:1px solid #D9A93Eb3;box-shadow:0 10px 26px #14213d33,inset 0 0 0 1px #ffffff12;color:var(--or-clair);font-size:14px;font-weight:800;letter-spacing:.035em;line-height:1.35;text-align:center}
+    html.noel .noel-banner .star{color:var(--or);font-size:13px;flex:none}
+    html.noel .hero::after{content:"";position:absolute;left:0;right:0;top:0;height:12px;z-index:1;pointer-events:none;background:radial-gradient(circle at 14px 6px,var(--rouge) 0 3.6px,transparent 4.2px),radial-gradient(circle at 42px 6px,var(--or) 0 3.6px,transparent 4.2px),radial-gradient(circle at 70px 6px,var(--sapin) 0 3.6px,transparent 4.2px);background-size:84px 12px;background-repeat:repeat-x;opacity:.9}
+    html.noel .eyebrow .dot{background:var(--rouge)}
+    html.noel .feature{box-shadow:inset 0 3px 0 #D9A93E66}
+    html.noel .install{background:linear-gradient(135deg,var(--green) 0%,#124B4A 55%,var(--nuit) 100%);box-shadow:inset 0 0 0 1px #D9A93E55}
+    html.noel footer{position:relative}
+    html.noel footer::before{content:"";position:absolute;left:0;right:0;top:0;height:12px;background:radial-gradient(circle at 14px 6px,var(--rouge) 0 3.2px,transparent 3.8px),radial-gradient(circle at 42px 6px,var(--or) 0 3.2px,transparent 3.8px),radial-gradient(circle at 70px 6px,var(--sapin) 0 3.2px,transparent 3.8px);background-size:84px 12px;background-repeat:repeat-x;opacity:.75}
+    @media(max-width:760px){
+      html.noel .noel-banner{font-size:12.5px;padding:9px 15px;margin-bottom:20px}
+      html.noel .noel-fx::before{opacity:.7}html.noel .noel-fx::after{opacity:.55}
+    }
+    @media(prefers-reduced-motion:reduce){html.noel .noel-fx::before,html.noel .noel-fx::after{animation:none!important}}
   </style>
 </head>
 <body>
@@ -294,6 +325,8 @@
   <main>
     <section class="hero">
       <img class="hero-photo" src="images/cathedrale-chartres.jpg" alt="Cathédrale Notre-Dame de Chartres au coucher du soleil, vue depuis les bords de la rivière, avec les toits de la vieille ville" width="1536" height="1024" fetchpriority="high" decoding="async">
+      <div class="noel-fx" aria-hidden="true"></div>
+      <div class="noel-banner"><span class="star" aria-hidden="true">✦</span><span>Noël à Chartres et dans les 66 communes</span><span class="star" aria-hidden="true">✦</span></div>
       <div class="hero-inner">
       <div class="hero-copy">
         <span class="eyebrow"><span class="dot"></span> CHARTRES ET SES ALENTOURS</span>
