@@ -1,0 +1,49 @@
+name: Photos d'illustration (branche de test)
+
+# Lancement manuel : onglet Actions > « Photos d'illustration (branche de test) » > Run workflow.
+# Rien n'est publié : le résultat est poussé sur les branches « test-photos-12-6 » (images) et « verification-photos » (planches), jamais sur la branche du site.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  photos:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le site
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Récupérer l'outil
+        uses: actions/checkout@v4
+        with:
+          ref: outil-photos
+          path: _outil
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - run: pip install pillow
+
+      - name: Télécharger, convertir et placer les 63 photos
+        run: python _outil/photos.py build
+
+      - name: Vérifier qu'aucune vraie photo n'est modifiée
+        run: python _outil/photos.py verifier
+
+      - name: Enregistrer les images sur la branche de test (le site publié n'est pas touché)
+        run: |
+          git config user.name "photos-bot"
+          git config user.email "photos-bot@users.noreply.github.com"
+          BASE=$(git rev-parse HEAD)
+          git checkout -B test-photos-12-6
+          git commit -m "Test : photos d'illustration et version 12.6"
+          git push --force origin test-photos-12-6
+          git checkout -B verification-photos "$BASE"
+          git add verification-photos
+          git commit -m "Planches de contrôle des photos d'illustration"
+          git push --force origin verification-photos
