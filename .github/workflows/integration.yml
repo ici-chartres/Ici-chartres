@@ -1,0 +1,39 @@
+name: Préparation des photos et des crédits (branche de préparation)
+
+on:
+  push:
+    branches: [outil-photos]
+    paths: ['lancer-integration.txt']
+
+permissions:
+  contents: write
+
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer la branche principale (version publique)
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 0
+
+      - name: Récupérer l'outil
+        uses: actions/checkout@v4
+        with:
+          ref: outil-photos
+          path: _outil
+
+      - name: Récupérer les branches validées
+        run: git fetch origin test-photos-12-6 verification-photos
+
+      - name: Préparer les photos, les crédits et le lien des mentions légales
+        run: python _outil/integrer.py
+
+      - name: Créer la branche de préparation (sans fusion, sans publication)
+        run: |
+          git config user.name "photos-bot"
+          git config user.email "photos-bot@users.noreply.github.com"
+          git checkout -B integration-photos-credits
+          git commit -m "Préparation : photos d'illustration validées et page des crédits (rien n'est publié)"
+          git push --force origin integration-photos-credits

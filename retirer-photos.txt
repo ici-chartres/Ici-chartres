@@ -1,0 +1,37 @@
+# Photos à NE PAS intégrer (relecture visuelle du 09/12/2026). Une ligne = famille/fichier.webp ; « # » = commentaire.
+# Vous pouvez supprimer une ligne si vous voulez malgré tout garder la photo.
+
+# --- Visages reconnaissables
+commerces/commerces-03.webp      # supermarché : un homme de face, marques de céréales lisibles
+marches/marches-08.webp          # voiture ancienne : conducteur et foule visibles, marque « Buick » ; ne correspond pas à une brocante (CC BY-SA 3.0)
+
+# --- Marques ou noms d'établissements lisibles
+commerces/commerces-06.webp      # boîtes de saumon « Clover Leaf », étiquettes de prix (CC BY-SA 4.0)
+services/services-03.webp        # devanture « Polished Nails & Spa », numéro de rue ; auteur absent
+marches/marches-01.webp          # étal « SUN TRACKER FARM », label « CCOF Certified Organic »
+marches/marches-07.webp          # grande enseigne « Coca-Cola » ; bâtiment, pas une brocante
+loisirs/loisirs-06.webp          # boîte du jeu « Balderdash »
+commerces/commerces-02.webp      # bâtiment précis, enseigne « Vintage »
+
+# --- Foule ou lieu reconnaissable
+marches/marches-05.webp          # Covent Garden, foule
+restaurants/restaurants-06.webp  # aire de restauration, nombreux clients
+
+# --- Pas des photos : tableaux, gravures, plans, cartes postales
+concerts/concerts-04.webp        # tableau (nature morte)
+nature/nature-08.webp            # aquarelle (tableau)
+spectacles/spectacles-05.webp    # gravure
+villages/villages-01.webp        # gravure
+patrimoine/patrimoine-01.webp    # carte postale ancienne avec texte
+loisirs/loisirs-05.webp          # plan d'architecte
+loisirs/loisirs-03.webp          # feuille manuscrite
+restaurants/restaurants-05.webp  # vitrine de musée avec étiquettes
+
+# --- Sujet qui ne correspond pas à la famille
+restaurants/restaurants-01.webp  # architecture en béton (attendu : croissants)
+spectacles/spectacles-01.webp    # rue d'une ville de montagne (attendu : rideau de scène)
+spectacles/spectacles-03.webp    # bâtiment blanc de nuit (attendu : salle de cinéma)
+nature/nature-02.webp            # rue résidentielle avec voitures
+commerces/commerces-01.webp      # magasin abandonné et sale
+sport/sport-03.webp              # tour bleue devant un bâtiment
+concerts/concerts-03.webp        # micro de musée avec étiquette explicative
